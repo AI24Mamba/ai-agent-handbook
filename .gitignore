@@ -1,0 +1,27 @@
+# 依赖与构建产物
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+.DS_Store
+
+# Obsidian 知识库源（本地长期资产，不进入公开仓库）
+00 Inbox/
+01 Raw Sources/
+02 Wiki/
+03 Queries/
+04 Maps/
+05 Personal Projects/
+05 Templates/
+90 Admin/
+99 Attachments/
+Clippings/
+copilot/
+_debug_remotely_save/
+.obsidian/
+.claude/
+.claudian/
+Home.md
+AGENTS.md
+CLAUDE.md
+.env 文件.md
+scripts/

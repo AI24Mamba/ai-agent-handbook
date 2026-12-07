@@ -1,0 +1,15 @@
+{
+  "name": "ai-agent-handbook",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "从日常开发实践沉淀的中文 AI Agent 知识手册（VitePress 静态站）",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.3"
+  }
+}
