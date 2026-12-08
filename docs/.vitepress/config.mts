@@ -44,7 +44,7 @@ export default defineConfig({
       },
     },
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/你的用户名/ai-agent-handbook' },
+      { icon: 'github', link: 'https://github.com/AI24Mamba/ai-agent-handbook' },
     ],
     outline: { level: [2, 3], label: '本页目录' },
     docFooter: { prev: '上一页', next: '下一页' },

@@ -4,9 +4,7 @@
 
 ## 在线阅读
 
-📖 `https://<你的用户名>.github.io/<你的仓库名>/`
-
-（首次部署后替换为实际地址）
+📖 https://AI24Mamba.github.io/ai-agent-handbook/
 
 ## 这是什么
 
