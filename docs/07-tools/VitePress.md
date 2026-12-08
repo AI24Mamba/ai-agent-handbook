@@ -1,8 +1,8 @@
 ---
 type: entity
-status: draft
+status: active
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 source_count: 0
 tags:
   - 实体
@@ -50,6 +50,34 @@ VitePress 是一个**静态网站生成器（SSG，Static Site Generator）**—
 ## 在这个知识库里的作用
 
 本知识库正把它作为**开源发布工具**：把 `02 Wiki/` 等笔记层编译成一本公开的「AI Agent 技术手册」，通过 [GitHub Actions（CI_CD）](./../01-basics/部署与运行/GitHub Actions（CI_CD）.md) 自动部署到 GitHub Pages。Obsidian vault 仍是「单一事实来源」，VitePress 网站是它的「发布层快照」。
+
+## 构建排错（实战踩坑）
+
+把 Obsidian 知识库编译成 VitePress 站点时，踩过三个真实坑：
+
+### 坑 1：<code v-pre>{{ }}</code> 被 Vue 当插值吃掉
+
+Markdown 里出现 <code v-pre>{{ ... }}</code>（如 Liquid 模板、GitHub Actions 的 <code v-pre>${{ secrets.X }}</code>）时，Vue 会把它们当成模板插值去执行，后果有两种：
+
+- **未闭合的 <code v-pre>{{</code>**（如行内代码 <code v-pre>`{{ product.`</code>）→ 构建直接报错 `Interpolation end sign was not found`
+- **闭合的 <code v-pre>{{ xxx }}</code>** → 静默渲染成空（插值结果被丢弃）
+
+**规律**：围栏代码块（三个反引号包裹的代码块）里的 <code v-pre>{{ }}</code> 是安全的——语法高亮器 shiki 会把 `{` 和 `}` 拆成独立 token，Vue 看不到连续的 <code v-pre>{{</code>。**只有行内代码和纯文本里的花括号会出问题**。
+
+**解决**：用 `v-pre` 保护——
+
+- 行内代码：<code v-pre>`{{ x }}`</code> 改成 <code v-pre><code v-pre>{{ x }}</code></code>
+- 纯文本：用 <code v-pre><span v-pre>{{ x }}</span></code> 包裹
+
+### 坑 2：Markdown 表格里的 `|` 破坏列分隔
+
+表格单元格里的行内代码若含 `|`（如 <code v-pre>`{{ metafield &#124; parse_json }}`</code>），markdown 会把 `|` 当成列分隔符，一列拆成两列，表格错乱、报 `Element is missing end tag`。
+
+**解决**：把单元格里的 `|` 转成 HTML 实体 `&#124;`（浏览器显示为 `|`，但不会再被当分隔符）。
+
+### 坑 3：死链检查
+
+`npm run docs:build` 会在渲染阶段检查内部链接，死链会打印 `dead link` 警告。把 Obsidian 双链转成相对路径时，**未解析的链接要转成纯文本**（而不是留着 `...`），这样就不会产生死链。
 
 ## 相关概念
 

@@ -1108,6 +1108,20 @@ git commit -m "docs: 首次公开发布"
 
 新分支 `clean-main` 的历史里**只有这一次提交**，之前备份的旧历史（含敏感内容）和它没有任何关系。
 
+### 实战更安全的做法（配合 .gitignore）
+
+上面的例子用 `git rm -rf .` 会连磁盘上的文件一起清掉。如果你想让**旧文件继续留在磁盘上**（比如 Obsidian 源文件还要继续用），改成配合 `.gitignore` 的做法：
+
+```bash
+git branch -m main backup          # 1. 先把含历史的分支改名保留
+git checkout --orphan main         # 2. 另起一个没有历史的 main
+git rm -rf --cached .              # 3. 只清索引（磁盘文件不动）
+git add -A                         # 4. 按 .gitignore 只重新纳入干净文件
+git commit -m "docs: 首次公开发布"
+```
+
+这样 `.gitignore` 里列出的 Obsidian 目录、`node_modules` 等会自动被排除，磁盘上一个文件都不少。
+
 ### 相关词
 
 - [branch 术语卡](./git-术语.md) —— 普通分支

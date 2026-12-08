@@ -635,6 +635,10 @@ export default [
         "link": "/07-tools/Gemini Full-stack LangGraph Quickstart"
       },
       {
+        "text": "GitHub Pages",
+        "link": "/07-tools/GitHub Pages"
+      },
+      {
         "text": "Node.js",
         "link": "/07-tools/Node.js"
       },
